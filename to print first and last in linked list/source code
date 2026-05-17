@@ -1,0 +1,12 @@
+import java.util.*;
+public class Main
+{
+    public static void main(String[] args) {
+        LinkedList<String>obj=new LinkedList();
+        obj.add("cse");
+        obj.add("aids");                
+        obj.add("it");
+        System.out.println(obj.getFirst());
+        System.out.println(obj.getLast());
+    }
+}

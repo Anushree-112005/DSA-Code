@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node first;
+
+    void insert(int value)//7
+    {
+        Node n = new Node(value);//4000
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void Rdisplay(Node temp) {
+        if (temp == null) {
+            if(first == null)
+            System.out.println("List is empty");
+            return;
+        }
+            System.out.print(temp.data + " ");
+            Rdisplay(temp.next);
+        }
+    
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner obj = new Scanner(System.in);
+        Main o1 = new Main();
+        
+        value = obj.nextInt();//5
+        while (value != -1)//6!=-1
+        {
+            o1.insert(value);//6
+            value = obj.nextInt();
+        }
+        o1.Rdisplay(o1.first);
+    }
+}
